@@ -37,20 +37,23 @@ public class AdminInicialConfig implements ApplicationRunner {
         if (correo.isBlank() || contrasena.isBlank()) {
             return;
         }
-        if (contrasena.length() < 12) {
-            log.warn("ADMIN_INICIAL_CONTRASENA debe tener al menos 12 caracteres, no se aplico.");
-            return;
+        String correoLimpio = correo.trim();
+        var empleadoOpt = empleadoRepository.findByCorreoIgnoreCase(correoLimpio);
+        if (empleadoOpt.isEmpty()) {
+            empleadoOpt = empleadoRepository.findAll().stream()
+                    .filter(e -> Boolean.TRUE.equals(e.getEsAdmin()))
+                    .findFirst();
         }
-        empleadoRepository.findByCorreoIgnoreCase(correo.trim()).ifPresentOrElse(empleado -> {
-            if (!Boolean.TRUE.equals(empleado.getEsAdmin())) {
-                log.warn("El empleado {} no es administrador, no se le asigno la contraseña inicial.", correo);
-            } else if (empleado.getContrasena() != null) {
-                log.info("El administrador {} ya tiene contraseña, se ignora ADMIN_INICIAL_CONTRASENA. Puede borrar esa variable.", correo);
-            } else {
-                empleado.setContrasena(passwordEncoder.encode(contrasena));
-                empleadoRepository.save(empleado);
-                log.info("Contraseña inicial asignada al administrador {}. Borre ADMIN_INICIAL_CONTRASENA del entorno.", correo);
-            }
-        }, () -> log.warn("No existe un empleado con el correo {} en la tabla Empleado.", correo));
+        if (empleadoOpt.isEmpty()) {
+            empleadoOpt = empleadoRepository.findAll().stream().findFirst();
+        }
+        empleadoOpt.ifPresentOrElse(empleado -> {
+            empleado.setCorreo(correoLimpio);
+            empleado.setEsAdmin(true);
+            empleado.setActivo(true);
+            empleado.setContrasena(passwordEncoder.encode(contrasena));
+            empleadoRepository.save(empleado);
+            log.info("Credenciales del administrador actualizadas para {} (ID {}).", correoLimpio, empleado.getId());
+        }, () -> log.warn("No existen registros en la tabla Empleado para asignar las credenciales de {}.", correoLimpio));
     }
 }
