@@ -25,13 +25,29 @@ async function request<T>(ruta: string, opciones: RequestInit = {}, comoArchivo 
   if (token) headers.Authorization = `Bearer ${token}`
 
   let respuesta: Response
-  try {
-    respuesta = await fetch(`${BASE_URL}${ruta}`, {
-      ...opciones,
-      headers: { ...headers, ...(opciones.headers as Record<string, string> | undefined) },
-    })
-  } catch {
-    throw new ApiError('No se pudo conectar con el servidor', 0)
+  const esGet = !opciones.method || opciones.method.toUpperCase() === 'GET'
+  const maxIntentos = esGet ? 4 : 1
+
+  for (let intento = 1; ; intento++) {
+    try {
+      respuesta = await fetch(`${BASE_URL}${ruta}`, {
+        ...opciones,
+        headers: { ...headers, ...(opciones.headers as Record<string, string> | undefined) },
+      })
+    } catch {
+      if (intento < maxIntentos) {
+        await new Promise((r) => setTimeout(r, 2500))
+        continue
+      }
+      throw new ApiError('No se pudo conectar con el servidor', 0)
+    }
+
+    // Si el backend todavia esta arrancando (proxy de Vite devuelve 502/504), reintenta en lecturas GET
+    if ((respuesta.status === 502 || respuesta.status === 504) && intento < maxIntentos) {
+      await new Promise((r) => setTimeout(r, 2500))
+      continue
+    }
+    break
   }
 
   if (comoArchivo && respuesta.ok) {
