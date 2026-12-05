@@ -8,22 +8,18 @@
       <div class="header-top">
         <!-- Usamos interpolación de Vue para el nombre dinámico -->
         <!-- Círculo de la foto -->
-        <div class="profile-avatar" @click="seleccionarFoto">
-          <img v-if="fotoUrl" :src="fotoUrl" alt="Foto de perfil" class="avatar-img" />
+        <div class="profile-avatar" @click="abrirVentanaFoto" role="button" tabindex="0" @keyup.enter="abrirVentanaFoto">
+          <img
+            v-if="fotoUrl"
+            :src="fotoUrl"
+            alt="Foto de perfil"
+            class="avatar-img"
+            :style="estiloAjusteFoto"
+          />
           <div v-else class="avatar-placeholder">
             <span>Subir foto</span>
           </div>
         </div>
-
-          <!-- Botón para quitar la foto (solo se muestra si hay foto) -->
-        <button 
-          v-if="fotoUrl" 
-          type="button" 
-          class="btn-remove-photo" 
-          @click="eliminarFoto"
-          >
-          Quitar foto
-        </button>
 
         <!-- Input oculto para cargar archivo de imagen -->
         <input 
@@ -160,13 +156,59 @@
         </div>
       </section>
     </main>
+
+    <ModalCrm v-if="mostrarVentanaFoto" titulo="Foto de perfil" @cerrar="cerrarVentanaFoto">
+      <div class="foto-modal-contenido">
+        <div class="foto-modal-preview">
+          <img
+            v-if="fotoUrl"
+            :src="fotoUrl"
+            alt="Vista previa de la foto de perfil"
+            :style="estiloAjusteFoto"
+          />
+          <span v-else>Sin foto de perfil</span>
+        </div>
+
+        <div class="foto-modal-acciones">
+          <button type="button" class="foto-btn foto-btn-cambiar" @click="seleccionarFoto">
+            {{ fotoUrl ? 'Cambiar foto' : 'Colocar foto' }}
+          </button>
+          <button v-if="fotoUrl" type="button" class="foto-btn foto-btn-editar" @click="editarFoto">
+            {{ editandoFoto ? 'Cerrar edición' : 'Editar imagen' }}
+          </button>
+          <button v-if="fotoUrl" type="button" class="foto-btn foto-btn-quitar" @click="eliminarFoto">
+            Quitar foto
+          </button>
+        </div>
+
+        <div v-if="editandoFoto && fotoUrl" class="foto-controles">
+          <label>
+            Zoom
+            <input v-model.number="fotoEscala" type="range" min="1" max="2" step="0.05" />
+          </label>
+          <div class="foto-posiciones" aria-label="Posición de la imagen">
+            <button type="button" :class="{ activo: fotoPosicion === 'center' }" @click="fotoPosicion = 'center'">Centro</button>
+            <button type="button" :class="{ activo: fotoPosicion === 'top' }" @click="fotoPosicion = 'top'">Arriba</button>
+            <button type="button" :class="{ activo: fotoPosicion === 'bottom' }" @click="fotoPosicion = 'bottom'">Abajo</button>
+            <button type="button" :class="{ activo: fotoPosicion === 'left' }" @click="fotoPosicion = 'left'">Izquierda</button>
+            <button type="button" :class="{ activo: fotoPosicion === 'right' }" @click="fotoPosicion = 'right'">Derecha</button>
+          </div>
+        </div>
+      </div>
+
+      <template #pie>
+        <button v-if="editandoFoto" type="button" class="btn-secundario" @click="restablecerAjustes">Restablecer</button>
+        <button type="button" class="btn-primario" @click="cerrarVentanaFoto">Listo</button>
+      </template>
+    </ModalCrm>
   </div>
 </template>
 
 
 <script setup>
 import MenuCrm from './MenuCrm.vue'
-import { onMounted, reactive, ref } from 'vue'
+import ModalCrm from './contactos/ModalCrm.vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { mensajeDeError } from '@/services/api'
@@ -179,12 +221,48 @@ const datosPerfil = ref({ saludo: '', nombre: '', id: '', gmail: '', cedula: '',
 const errorCarga = ref('')
 const fotoUrl = ref(null)
 const fileInput = ref(null)
+const mostrarVentanaFoto = ref(false)
+const editandoFoto = ref(false)
+const fotoEscala = ref(1)
+const fotoPosicion = ref('center')
 
 const claveFotoPerfil = (empleadoId) => `rr_foto_perfil_${empleadoId}`
+const claveAjustesFotoPerfil = (empleadoId) => `rr_ajustes_foto_perfil_${empleadoId}`
+
+const estiloAjusteFoto = computed(() => ({
+  transform: `scale(${fotoEscala.value})`,
+  objectPosition: fotoPosicion.value,
+}))
+
+const cargarAjustesFoto = (empleadoId) => {
+  try {
+    const ajustes = JSON.parse(localStorage.getItem(claveAjustesFotoPerfil(empleadoId)) || 'null')
+    fotoEscala.value = ajustes?.escala >= 1 && ajustes?.escala <= 2 ? ajustes.escala : 1
+    fotoPosicion.value = ['center', 'top', 'bottom', 'left', 'right'].includes(ajustes?.posicion)
+      ? ajustes.posicion
+      : 'center'
+  } catch {
+    fotoEscala.value = 1
+    fotoPosicion.value = 'center'
+  }
+}
+
+const guardarAjustesFoto = () => {
+  if (!datosPerfil.value.id) return
+  try {
+    localStorage.setItem(claveAjustesFotoPerfil(datosPerfil.value.id), JSON.stringify({
+      escala: fotoEscala.value,
+      posicion: fotoPosicion.value,
+    }))
+  } catch {
+    // Los ajustes siguen visibles durante esta sesión aunque no puedan persistirse.
+  }
+}
 
 const cargarFotoGuardada = (empleadoId) => {
   try {
     fotoUrl.value = localStorage.getItem(claveFotoPerfil(empleadoId))
+    cargarAjustesFoto(empleadoId)
   } catch {
     fotoUrl.value = null
   }
@@ -266,6 +344,8 @@ const alCambiarFoto = (event) => {
     try {
       if (datosPerfil.value.id) {
         localStorage.setItem(claveFotoPerfil(datosPerfil.value.id), imagen)
+        restablecerAjustes()
+        guardarAjustesFoto()
       }
     } catch {
       // Si la imagen excede el límite de almacenamiento del navegador,
@@ -279,9 +359,12 @@ const alCambiarFoto = (event) => {
 // Quitar / borrar la foto
 const eliminarFoto = () => {
   fotoUrl.value = null
+  editandoFoto.value = false
+  restablecerAjustes()
   if (datosPerfil.value.id) {
     try {
       localStorage.removeItem(claveFotoPerfil(datosPerfil.value.id))
+      localStorage.removeItem(claveAjustesFotoPerfil(datosPerfil.value.id))
     } catch {
       // No hay almacenamiento disponible; se quita al menos en pantalla.
     }
@@ -289,6 +372,26 @@ const eliminarFoto = () => {
   if (fileInput.value) {
     fileInput.value.value = ''
   }
+}
+
+// Variables y métodos para la edición de la foto
+const abrirVentanaFoto = () => {
+  mostrarVentanaFoto.value = true
+}
+
+const cerrarVentanaFoto = () => {
+  guardarAjustesFoto()
+  editandoFoto.value = false
+  mostrarVentanaFoto.value = false
+}
+
+const editarFoto = () => {
+  editandoFoto.value = !editandoFoto.value
+}
+
+const restablecerAjustes = () => {
+  fotoEscala.value = 1
+  fotoPosicion.value = 'center'
 }
 </script>
 
