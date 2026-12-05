@@ -1,0 +1,52 @@
+package com.rifatrichani.backendinmobiliaria.models;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.FetchType;
+
+@Entity
+@Table (name = "favoritos")
+public class Favorito {
+    @Id
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    private Integer id;
+    @ManyToOne (fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario",nullable = false)
+    private Usuario usuario;
+    @ManyToOne (fetch = FetchType.LAZY)
+    @JoinColumn (name = "id_inmueble" , nullable = false)
+    private Inmueble inmueble;
+    //Indica si el favorito sigue activo
+    @Column (nullable = false)
+    private Boolean favorito;
+    public Integer getId() {
+        return id;
+    }
+    public void setId(Integer id) {
+        this.id = id;
+    }
+    public Usuario getUsuario() {
+        return usuario;
+    }
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
+    public Inmueble getInmueble() {
+        return inmueble;
+    }
+    public void setInmueble(Inmueble inmueble) {
+        this.inmueble = inmueble;
+    }
+    public Boolean getFavorito() {
+        return favorito;
+    }
+    public void setFavorito(Boolean favorito) {
+        this.favorito = favorito;
+    }
+}

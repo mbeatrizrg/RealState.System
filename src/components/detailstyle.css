@@ -1,0 +1,589 @@
+/* Detalle de un inmueble en el portal (HomeDetails.vue). Mismos colores del portal (#EDF2F3 y azul #0b1f46) */
+.details-container {
+  background-color: #EDF2F3;
+  min-height: 90px;
+  font-family: "Inter", sans-serif;
+}
+
+.detalle-contenido {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.back-btn {
+  align-self: flex-start;
+  background: transparent;
+  color: #0b1f46;
+  border: none;
+  padding: 8px 0;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+/* ----- Resumen: informacion a la izquierda y detalles a la derecha ----- */
+/* style.css (global, cargado en App.vue) le da 550px de alto y fondo a .info-section de la pagina principal */
+.info-section , .info-container{
+  height: auto;
+  background-color: transparent;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 24px;
+}
+
+/* Estilos base (Escritorio) */
+.info-section {
+  display: flex;
+  gap: 2rem; /* Ajusta el espacio según tu diseño */
+}
+
+.info-section {
+  margin-bottom: -100px;
+}
+
+.info-section > * {
+  min-width: 0;
+}
+
+.info-left, .info-contactos{
+  margin-left: 35px;
+}
+.info-right{
+  margin-right: 35px;
+}
+
+.map-section {
+  margin-right: -35px;
+}
+
+.checkboxes-contacto {
+  font-size: 0.8rem;
+  margin: 0.1rem 0 0.1rem; 
+  flex-direction: column;
+}
+
+.info-left,
+.info-right,
+.map-section,
+.info-contactos {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 28px 32px;
+  color: #0b1f46;
+  box-shadow: 0 2px 10px rgba(11, 31, 70, 0.06);
+}
+
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  color: var(--azul);
+  font-weight: 600;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.form-group input,
+.form-group select {
+  width: 90%;
+  background-color: #f7f9fc;
+  color: var(--azul);
+  border: 1.5px solid var(--borde);
+  border-radius: 12px;
+  padding: 13px 15px;
+  font-size: 15px;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #9aa3b5;
+}
+
+.form-group input:hover,
+.form-group select:hover {
+  border-color: #b7c1d1;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--azul-medio);
+  box-shadow: 0 0 0 4px rgba(33, 79, 150, 0.15);
+}
+
+/* Solo marca en rojo los campos que el usuario ya toco */
+.form-group input:user-invalid {
+  border-color: var(--error);
+}
+
+
+.property-type {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5b6b8c;
+}
+
+.property-title {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  color: #0b1f46;
+}
+
+.property-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: #4a5670;
+}
+
+.location-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* Caracteristicas del inmueble (habitaciones, baños, m², estacionamiento, piso) */
+.property-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.property-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background-color: #EDF2F3;
+  color: #0b1f46;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.feature-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.property-price {
+  margin: 18px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #0b1f46;
+}
+
+.property-price small {
+  font-size: 15px;
+  font-weight: 500;
+  color: #5b6b8c;
+}
+
+.property-description {
+  margin: 18px 0 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e3e8f4;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #1c2a47;
+  white-space: pre-line;
+}
+
+.contact-btn, .btn-submit{
+  display: inline-block;
+  background-color: #0b1f46;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.contact-btn:hover, .btn-submit {
+  opacity: 0.9;
+}
+
+.cliente-registrado-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #1fa855;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, opacity 0.2s;
+  margin-top: 4px;
+}
+
+.btn-whatsapp:hover {
+  background-color: #188c46;
+}
+
+.whatsapp-btn-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.link-cambiar-correo {
+  background: none;
+  border: none;
+  padding: 6px 0 0;
+  color: #214f96;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: left;
+}
+
+.link-cambiar-correo:hover {
+  color: #0b1f46;
+}
+
+.campo-ayuda {
+  font-size: 10px;
+  color: #5b6b8c;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.details-title {
+  margin: 0 0 14px;
+  font-size: 20px;
+  color: #0b1f46;
+}
+
+.details-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin: 0;
+  font-size: 14px;
+}
+
+.details-list dt,
+.details-list dd {
+  padding: 10px 0;
+  border-bottom: 1px solid #eef1f6;
+}
+
+.details-list dt {
+  color: #5b6b8c;
+  padding-right: 16px;
+}
+
+.details-list dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* La etiqueta se ajusta al texto y el valor ("3 habitaciones | 2 baños") usa el resto en una linea */
+.details-list dt {
+  white-space: nowrap;
+}
+
+.details-list dt:last-of-type,
+.details-list dd:last-of-type {
+  border-bottom: none;
+}
+
+.extras-title {
+  margin: 18px 0 10px;
+  font-size: 14px;
+  color: #0b1f46;
+}
+
+.extras-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.extras-list li {
+  background-color: #EDF2F3;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* ----- Mapa: dentro de una tarjeta, del ancho del contenido y con un alto razonable ----- */
+
+
+.map-address {
+  margin: -6px 0 14px;
+  font-size: 14px;
+  color: #4a5670;
+}
+
+.map-image {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Mensajes de carga, error o lista vacia */
+.estado-msg {
+  width: 100%;
+  margin: 24px 0;
+  text-align: center;
+  color: #0b1f46;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+}
+
+/* ----- Pie de pagina (mismo que la pagina principal) ----- */
+/* page 6*/
+.page-6{
+  width: 100vw;
+  position: relative;
+  padding: 0;
+  right: 50%;
+  left: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background-color: #EDF2F3;
+  padding-top: 70px;
+  padding-bottom: 100px;
+}
+
+.login-6{
+  position: absolute;
+  top: 40px;
+  right: 40px;
+}
+
+.footer-content{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-brand-img{
+  width: 200px; 
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 5px;
+}
+
+.footer-address{
+  color: #0b1f46;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.5; 
+  margin: 0; 
+  font-weight: 500;
+}
+
+.contact-title{
+  font-size: 14px;
+  font-weight: 700;
+  color: #0b1f46;
+  margin-top: 10px; 
+  margin-bottom: 5px;
+}
+
+.social-icons{
+  display: flex;
+  gap: 30px; 
+  align-items: center;
+  justify-content: center;
+}
+
+.social-icons a img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain; 
+  transition: transform 0.2s ease; 
+}
+
+/* menu page */
+.menu-container {
+  position: fixed;
+  flex-direction: column;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  flex-direction: column;
+  background-color: #0b1442;
+  font-family: Arial, sans-serif; /* Fuente por defecto para la barra superior */
+  transform: translateY(-100%);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3 , 1);
+}
+
+.menu-container.open {
+  transform: translateY(0);
+}
+
+.menu-content .menu-item{
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.menu-container.open .menu-content .menu-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--index) * 0.1s);
+}
+
+.menu-container.open .menu-content .menu-item:nth-child(1) {transition-delay: 0.3s;}
+.menu-container.open .menu-content .menu-item:nth-child(2) {transition-delay: 0.4s;}
+.menu-container.open .menu-content .menu-item:nth-child(3) {transition-delay: 0.5s;}
+.menu-container.open .menu-content .menu-item:nth-child(4) {transition-delay: 0.6s;}
+
+
+/* Estilos de la barra de navegación superior */
+.navbar {
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 4rem;
+  position: relative;
+}
+
+.nav-link {
+  text-decoration: none;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+/* Contenedor del menú para centrar vertical y horizontalmente */
+.menu-content {
+  margin-top: 30px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.menu-list {
+  background: trasparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  cursor: pointer;
+}
+
+/* Estilos de los enlaces del menú principal */
+.menu-item {
+  border: none;
+  background-color: transparent;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 2.8rem;
+  font-weight: bold;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+/* Color azul para el elemento activo/destacado */
+.menu-item.active {
+  color: #214f96;
+}
+
+.menu-item:hover {
+  color: #214f96;
+}
+
+.brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 25px;
+}
+
+/* Estilos para teléfono (Responsive) */
+@media (max-width: 768px) {
+  .info-section {
+    display: flex;
+    flex-direction: column;  
+    gap: 1.5rem;
+  }
+
+  .info-left,
+  .info-right {
+    margin-left: 35px;
+    margin-right: 35px;
+  }
+
+  .info-container {
+    display: flex;
+    flex-direction: column; /* Mantiene .map-section arriba y #formulario-contacto abajo */
+    width: 100%;
+    box-sizing: border-box;
+    gap: 1.5rem;
+  }
+
+  .map-section{
+    flex-direction: column;
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .info-contactos {
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+    margin-left: 0px;
+  }
+}

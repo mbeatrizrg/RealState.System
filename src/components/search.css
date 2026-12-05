@@ -1,0 +1,475 @@
+/* page 8 */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.home-search{
+  width: 100vw;
+  padding-top: 10;
+  position: relative;
+  padding: 0;
+  right: 50%;
+  left: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background-color: #EDF2F3;
+  overflow: hidden;
+}
+
+.background{
+    color: #EDF2F3;
+    position: relative;
+}
+
+.CommonHeader {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  box-sizing: border-box;
+  background-color: #EDF2F3;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 260px;
+}
+
+.icon {
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+  margin-left: 15px;
+}
+
+.brand {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  justify-content: space-between;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 25px;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.menu-btn{
+  text-decoration: none;
+  background: trasparent;
+  color: #0b1f46;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 35px;
+}
+
+.inc-btn {
+  background-color: #0b1f46;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 14px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-bar {
+  margin-top:190px;
+}
+
+.properties-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: 40px;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.card2{
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.content2{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+.img-card{
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  align-items: center;
+  overflow: hidden;
+  object-fit: cover;
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.building2-img{
+  width: 100%;
+  height: 150px;
+  aspect-ratio: 10 / 9;
+  object-fit: cover;
+}
+
+.location-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 300;
+  color: #0b1f46;
+  margin-bottom: -24px;
+}
+
+.location-card img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Botón de favorito 
+.favorite-btn {
+  border: none;
+  padding: 0px;
+  cursor: pointer;
+  background: transparent;
+  padding: 0px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.favorite-btn img {
+  padding-right: 5px;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}*/
+
+.card-title {
+  padding-left: 10px;
+  padding-top: 15px;
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.details-card {
+  padding-left: 10px;
+  display: flex;
+  font-size: 18px;
+  font-weight: 400;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: 5px;
+  gap: 10px;
+}
+
+.footer-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 5px;
+  gap: 10px;
+}
+
+.card-price {
+  padding-left: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1c1c1c;
+}
+
+.details-btn{
+  font-size: 15px;
+}
+
+/* Mensajes de carga, error o lista vacia */
+.estado-msg {
+  width: 100%;
+  margin: 24px 0;
+  text-align: center;
+  color: #0b1f46;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+}
+
+.menu-container {
+  position: fixed;
+  flex-direction: column;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  flex-direction: column;
+  background-color: #0b1442;
+  font-family: Arial, sans-serif; /* Fuente por defecto para la barra superior */
+
+  transform: translateY(-100%);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3 , 1);
+}
+.menu-container.open {
+  transform: translateY(0);
+}
+
+.menu-content .menu-item{
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.menu-container.open .menu-content .menu-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--index) * 0.1s);
+}
+
+.menu-container.open .menu-content .menu-item:nth-child(1) {transition-delay: 0.3s;}
+.menu-container.open .menu-content .menu-item:nth-child(2) {transition-delay: 0.4s;}
+.menu-container.open .menu-content .menu-item:nth-child(3) {transition-delay: 0.5s;}
+.menu-container.open .menu-content .menu-item:nth-child(4) {transition-delay: 0.6s;}
+
+
+
+/* Estilos de la barra de navegación superior */
+.navbar {
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 4rem;
+  position: relative;
+}
+
+.nav-link {
+  text-decoration: none;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Contenedor del menú para centrar vertical y horizontalmente */
+.menu-content {
+  margin-top: 90px;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.menu-list {
+  background: trasparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Estilos de los enlaces del menú principal */
+.menu-item {
+  justify-content: center;
+  border: none;
+  background-color: transparent;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 4.5rem;
+  font-weight: bold;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+/* Color azul para el elemento activo/destacado */
+.menu-item.active {
+  color: #214f96;
+}
+
+.menu-item:hover {
+  color: #214f96;
+}
+
+.brand {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 25px;
+}
+
+/* Busqueda por texto, filtros secundarios y paginacion */
+.filter-texto {
+  flex: 1.6;
+}
+
+.filter-extra {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 30px;
+  width: 93%;
+  max-width: 1300px;
+  left: 3.5%;
+  margin-top: 12px;
+  padding: 12px 25px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 5px;
+}
+
+.filter-extra .filter-group2 {
+  max-width: 220px;
+}
+
+.clear-btn {
+  margin-left: auto;
+  background: transparent;
+  color: #0b1f46;
+  border: 1px solid #0b1f46;
+  border-radius: 5px;
+  padding: 10px 18px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background-color: #e3e8f4;
+}
+
+/* Los mensajes ocupan todo el ancho de la grilla de tarjetas */
+.properties-grid .estado-msg {
+  grid-column: 1 / -1;
+}
+
+.estado-msg.resumen {
+  margin: 0;
+  text-align: left;
+  font-size: 14px;
+  color: #636363;
+}
+
+@media (max-width: 768px) {
+  /* 1. HEADER: Reducimos el padding para no desperdiciar espacio lateral */
+  .CommonHeader {
+    padding: 10px 0px; 
+  }
+
+  /* 2. EL MAYOR PROBLEMA: Tenías un gap de 260px. 
+     En un teléfono que mide 400px de ancho, eso empuja todo fuera de la pantalla. */
+  .logo {
+    gap: 10px; 
+  }
+
+  /* 3. LOGOS: Los hacemos más pequeños para que quepan todos en la misma fila */
+  .icon {
+    height: 60px;
+  }
+  
+  .brand {
+    height: 35px;
+    margin-top: 0; /* Ajustamos para que quede centrado con el nuevo tamaño */
+  }
+
+  /* 4. BOTONES DEL MENÚ: Reducimos la separación y el tamaño de la fuente */
+  .primary-nav {
+    gap: 10px; 
+  }
+  
+  .menu-btn {
+    font-size: 1rem;
+    padding: 6px 35px;
+    margin-right: 10px;
+  }
+
+  /* 6. IMAGEN DE FONDO: Reducimos la altura para que no ocupe toda la pantalla del teléfono */
+  .filter-bar{
+    margin-top:130px;
+  }
+
+
+  .filter-inputs .divider:last-of-type {
+    display: none;
+  }
+
+  .filter-inputs {
+    flex-wrap: wrap; 
+    padding: 15px; /* Reduce un poco los bordes blancos para móviles */
+    gap: 10px; /* Reduce ligeramente el espacio entre elementos */
+  }
+
+  /* Hace que "Locación" y "Tipo de Propiedad" se repartan el 50% del espacio superior */
+  .filter-group {
+    flex: 1; 
+    /* Un min-width asegura que no se encojan demasiado antes de romper la línea */
+    min-width: 120px; 
+  }
+
+  /* Fuerza al botón a saltar a la línea de abajo y ocupar todo el ancho */
+  .search-btn {
+    width: 100%;
+    margin-top: 5px; /* Separación extra del botón con los inputs de arriba */
+    justify-content: center; 
+  }
+
+  /* Asegura que las pestañas superiores (Comprar/Alquilar) ocupen 50% y 50% exacto */
+  .filter-tabs label {
+    flex: 1;
+    text-align: center;
+  }
+
+  .nav-link{
+    gap: 15px; 
+    font-size: 1rem;
+    margin-left: -30px;
+  }
+
+    /* 1. Si el padre usa CSS Grid */
+  .properties-grid {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem;
+  }
+
+  /* 2. Fuerza a cada tarjeta a ocupar el 100% del ancho */
+  .card2 {
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  .menu-item{
+    font-size: 2.8rem;
+  }
+}
